@@ -71,7 +71,7 @@ def monthly_chart(rows: list[tuple]) -> str:
         f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Monthly sales and returns" class="chart">',
         f'<line x1="{pad_left}" y1="{zero:.1f}" x2="{width - 16}" y2="{zero:.1f}" stroke="#d1d5db" stroke-width="1"/>',
     ]
-    for tick in (-peak, 0, peak):
+    for tick in (0, peak):
         y = zero - tick * scale
         parts.append(f'<text x="{pad_left - 8}" y="{y + 4:.1f}" text-anchor="end" class="axis">{money(tick)}</text>')
     for index, row in enumerate(rows):
@@ -168,10 +168,10 @@ p { margin:10px 0; max-width:72ch; }
 .lede { font-size:18px; color:#374151; max-width:70ch; }
 .meta { color:var(--muted); font-size:14px; margin-top:18px; }
 .meta a { color:var(--accent); }
-.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--line);
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:1px; background:var(--line);
   border:1px solid var(--line); margin:32px 0 8px; }
-.stat { background:var(--bg); padding:16px 14px; }
-.stat b { display:block; font-size:clamp(16px,1.75vw,21px); letter-spacing:-0.02em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.stat { background:var(--bg); padding:16px 12px; min-width:0; }
+.stat b { display:block; font-size:clamp(15px,1.55vw,19px); letter-spacing:-0.02em; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .stat span { display:block; font-size:12px; text-transform:uppercase; letter-spacing:0.07em; color:var(--muted); margin-top:4px; }
 table { border-collapse:collapse; width:100%; font-size:14px; margin:12px 0 8px; }
 th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
