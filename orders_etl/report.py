@@ -20,7 +20,11 @@ MUTED = "#6b7280"
 
 
 def money(value: float) -> str:
-    return f"£{value:,.0f}" if abs(value) >= 1000 else f"£{value:,.2f}"
+    """Minus before the symbol: -£25,835 reads as a loss, £-25,835 reads as a typo."""
+    sign = "-" if value < 0 else ""
+    magnitude = abs(value)
+    body = f"{magnitude:,.0f}" if magnitude >= 1000 else f"{magnitude:,.2f}"
+    return f"{sign}£{body}"
 
 
 def number(value: float) -> str:
