@@ -1,0 +1,580 @@
+{
+  "source": "UCI Online Retail II (CC BY 4.0)",
+  "period": {
+    "start": "2009-12-01 07:45:00",
+    "end": "2011-12-09 12:50:00"
+  },
+  "rows": {
+    "staged": 1067371,
+    "facts": 1033034,
+    "quarantined": 34337
+  },
+  "findings": {
+    "orders": 53628.0,
+    "customers": 5852.0,
+    "revenue_net": 18854981.85,
+    "revenue_sales": 19654174.16,
+    "revenue_returns": -1462050.61,
+    "revenue_service": 821534.44,
+    "guest_revenue_share": 0.1515,
+    "return_value_share": 0.0744,
+    "return_line_share": 0.0218,
+    "one_time_customers": 0.2765,
+    "repeat_revenue_share": 0.9674,
+    "avg_order_value": 497.2,
+    "median_order_value": 301.2,
+    "top_customer_share": 0.034,
+    "products": 5131.0,
+    "countries": 43.0,
+    "months": 25.0,
+    "adjustment_lines": 3393.0,
+    "largest_invoice_value": 168469.6
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "name": "blank row",
+      "treatment": "exclude",
+      "matched": 0,
+      "moved": 0,
+      "money_at_stake": 0.0
+    },
+    {
+      "id": "R02",
+      "name": "no invoice number",
+      "treatment": "quarantine",
+      "matched": 0,
+      "moved": 0,
+      "money_at_stake": 0.0
+    },
+    {
+      "id": "R03",
+      "name": "no stock code",
+      "treatment": "quarantine",
+      "matched": 0,
+      "moved": 0,
+      "money_at_stake": 0.0
+    },
+    {
+      "id": "R04",
+      "name": "quantity is not a number",
+      "treatment": "quarantine",
+      "matched": 0,
+      "moved": 0,
+      "money_at_stake": 0.0
+    },
+    {
+      "id": "R05",
+      "name": "price is not a number",
+      "treatment": "quarantine",
+      "matched": 0,
+      "moved": 0,
+      "money_at_stake": 0.0
+    },
+    {
+      "id": "R06",
+      "name": "date will not parse",
+      "treatment": "quarantine",
+      "matched": 0,
+      "moved": 0,
+      "money_at_stake": 0.0
+    },
+    {
+      "id": "R07",
+      "name": "date outside the export window",
+      "treatment": "quarantine",
+      "matched": 0,
+      "moved": 0,
+      "money_at_stake": 0.0
+    },
+    {
+      "id": "R08",
+      "name": "cancelled invoice",
+      "treatment": "keep",
+      "matched": 19104,
+      "moved": 0,
+      "money_at_stake": -1462050.61
+    },
+    {
+      "id": "R09",
+      "name": "negative quantity on a live invoice",
+      "treatment": "keep",
+      "matched": 3393,
+      "moved": 0,
+      "money_at_stake": 0.0
+    },
+    {
+      "id": "R10",
+      "name": "zero price",
+      "treatment": "keep",
+      "matched": 2621,
+      "moved": 0,
+      "money_at_stake": 0.0
+    },
+    {
+      "id": "R11",
+      "name": "negative price",
+      "treatment": "keep",
+      "matched": 5,
+      "moved": 0,
+      "money_at_stake": -158676.14
+    },
+    {
+      "id": "R12",
+      "name": "quantity above 10,000",
+      "treatment": "keep",
+      "matched": 11,
+      "moved": 0,
+      "money_at_stake": 7029.6
+    },
+    {
+      "id": "R13",
+      "name": "no customer id",
+      "treatment": "keep",
+      "matched": 235151,
+      "moved": 0,
+      "money_at_stake": 2565542.41
+    },
+    {
+      "id": "R14",
+      "name": "no description",
+      "treatment": "keep",
+      "matched": 4275,
+      "moved": 0,
+      "money_at_stake": 0.0
+    },
+    {
+      "id": "R15",
+      "name": "duplicate line",
+      "treatment": "dedupe",
+      "matched": 34337,
+      "moved": 34337,
+      "money_at_stake": 432268.72
+    },
+    {
+      "id": "R16",
+      "name": "service line",
+      "treatment": "keep",
+      "matched": 4683,
+      "moved": 0,
+      "money_at_stake": 821534.44
+    },
+    {
+      "id": "R17",
+      "name": "zero quantity",
+      "treatment": "quarantine",
+      "matched": 0,
+      "moved": 0,
+      "money_at_stake": 0.0
+    },
+    {
+      "id": "R18",
+      "name": "unit price above 10,000",
+      "treatment": "keep",
+      "matched": 23,
+      "moved": 0,
+      "money_at_stake": -136599.44
+    }
+  ],
+  "reconciliation": [
+    {
+      "check": "row count",
+      "left": 1067371.0,
+      "right": 1067371.0,
+      "ok": true
+    },
+    {
+      "check": "money in equals money out",
+      "left": 19287250.57,
+      "right": 19287250.57,
+      "ok": true
+    },
+    {
+      "check": "line types add up",
+      "left": 18854981.85,
+      "right": 18854981.85,
+      "ok": true
+    },
+    {
+      "check": "monthly net equals fact net",
+      "left": 18854981.84,
+      "right": 18854981.85,
+      "ok": true
+    },
+    {
+      "check": "rule log covers quarantine",
+      "left": 34337.0,
+      "right": 34337.0,
+      "ok": true
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2009-12",
+      "sales": 797851.52,
+      "returns": -25835.45,
+      "service": 24632.43,
+      "net": 796648.5,
+      "orders": 2173,
+      "customers": 1045,
+      "lines": 44722,
+      "aov": 366.61
+    },
+    {
+      "month": "2010-01",
+      "sales": 612361.2,
+      "returns": -28675.61,
+      "service": 38793.91,
+      "net": 622479.5,
+      "orders": 1533,
+      "customers": 786,
+      "lines": 31234,
+      "aov": 406.05
+    },
+    {
+      "month": "2010-02",
+      "sales": 537893.54,
+      "returns": -20239.36,
+      "service": 13611.19,
+      "net": 531265.37,
+      "orders": 1889,
+      "customers": 807,
+      "lines": 29058,
+      "aov": 281.24
+    },
+    {
+      "month": "2010-03",
+      "sales": 761665.62,
+      "returns": -67668.02,
+      "service": 69249.64,
+      "net": 763247.24,
+      "orders": 2278,
+      "customers": 1111,
+      "lines": 40985,
+      "aov": 335.05
+    },
+    {
+      "month": "2010-04",
+      "sales": 646255.68,
+      "returns": -37354.2,
+      "service": 32619.57,
+      "net": 587926.69,
+      "orders": 1841,
+      "customers": 998,
+      "lines": 33647,
+      "aov": 319.35
+    },
+    {
+      "month": "2010-05",
+      "sales": 643474.28,
+      "returns": -44434.78,
+      "service": 14231.22,
+      "net": 613270.72,
+      "orders": 2276,
+      "customers": 1062,
+      "lines": 34908,
+      "aov": 269.45
+    },
+    {
+      "month": "2010-06",
+      "sales": 697170.52,
+      "returns": -72463.44,
+      "service": 52366.79,
+      "net": 677073.87,
+      "orders": 2142,
+      "customers": 1095,
+      "lines": 39469,
+      "aov": 316.09
+    },
+    {
+      "month": "2010-07",
+      "sales": 632983.51,
+      "returns": -31444.79,
+      "service": 15826.76,
+      "net": 573333.69,
+      "orders": 1961,
+      "customers": 988,
+      "lines": 32992,
+      "aov": 292.37
+    },
+    {
+      "month": "2010-08",
+      "sales": 674036.87,
+      "returns": -40477.52,
+      "service": 21215.04,
+      "net": 654774.39,
+      "orders": 1791,
+      "customers": 964,
+      "lines": 32939,
+      "aov": 365.59
+    },
+    {
+      "month": "2010-09",
+      "sales": 869224.44,
+      "returns": -70591.03,
+      "service": 52472.55,
+      "net": 851105.96,
+      "orders": 2303,
+      "customers": 1202,
+      "lines": 41607,
+      "aov": 369.56
+    },
+    {
+      "month": "2010-10",
+      "sales": 1094372.43,
+      "returns": -81290.74,
+      "service": 67529.79,
+      "net": 1041685.61,
+      "orders": 2895,
+      "customers": 1577,
+      "lines": 58249,
+      "aov": 359.82
+    },
+    {
+      "month": "2010-11",
+      "sales": 1429553.47,
+      "returns": -47595.94,
+      "service": 34739.67,
+      "net": 1416697.2,
+      "orders": 3548,
+      "customers": 1683,
+      "lines": 76584,
+      "aov": 399.29
+    },
+    {
+      "month": "2010-12",
+      "sales": 775572.23,
+      "returns": -74729.12,
+      "service": 45880.5,
+      "net": 746723.61,
+      "orders": 1955,
+      "customers": 948,
+      "lines": 41981,
+      "aov": 381.96
+    },
+    {
+      "month": "2011-01",
+      "sales": 670361.99,
+      "returns": -131363.05,
+      "service": 19449.62,
+      "net": 558448.56,
+      "orders": 1442,
+      "customers": 783,
+      "lines": 34900,
+      "aov": 387.27
+    },
+    {
+      "month": "2011-02",
+      "sales": 507783.42,
+      "returns": -25519.15,
+      "service": 14762.14,
+      "net": 497026.41,
+      "orders": 1367,
+      "customers": 798,
+      "lines": 27479,
+      "aov": 363.59
+    },
+    {
+      "month": "2011-03",
+      "sales": 689708.49,
+      "returns": -34201.28,
+      "service": 26506.77,
+      "net": 682013.98,
+      "orders": 1906,
+      "customers": 1020,
+      "lines": 36439,
+      "aov": 357.82
+    },
+    {
+      "month": "2011-04",
+      "sales": 515354.78,
+      "returns": -44600.65,
+      "service": 21613.71,
+      "net": 492367.84,
+      "orders": 1672,
+      "customers": 899,
+      "lines": 29701,
+      "aov": 294.48
+    },
+    {
+      "month": "2011-05",
+      "sales": 739899.5,
+      "returns": -47202.51,
+      "service": 29382.26,
+      "net": 722079.25,
+      "orders": 2112,
+      "customers": 1079,
+      "lines": 36781,
+      "aov": 341.89
+    },
+    {
+      "month": "2011-06",
+      "sales": 737558.98,
+      "returns": -70569.78,
+      "service": 22988.03,
+      "net": 689977.23,
+      "orders": 1969,
+      "customers": 1051,
+      "lines": 36609,
+      "aov": 350.42
+    },
+    {
+      "month": "2011-07",
+      "sales": 688144.79,
+      "returns": -37919.13,
+      "service": 29931.33,
+      "net": 680156.99,
+      "orders": 1862,
+      "customers": 993,
+      "lines": 39267,
+      "aov": 365.28
+    },
+    {
+      "month": "2011-08",
+      "sales": 735258.82,
+      "returns": -54330.8,
+      "service": 22582.56,
+      "net": 681386.46,
+      "orders": 1689,
+      "customers": 980,
+      "lines": 35064,
+      "aov": 403.43
+    },
+    {
+      "month": "2011-09",
+      "sales": 1028313.8,
+      "returns": -38838.51,
+      "service": 28121.39,
+      "net": 1017596.68,
+      "orders": 2268,
+      "customers": 1302,
+      "lines": 49861,
+      "aov": 448.68
+    },
+    {
+      "month": "2011-10",
+      "sales": 1103310.96,
+      "returns": -81895.5,
+      "service": 47952.77,
+      "net": 1069368.23,
+      "orders": 2548,
+      "customers": 1425,
+      "lines": 59969,
+      "aov": 419.69
+    },
+    {
+      "month": "2011-11",
+      "sales": 1451575.69,
+      "returns": -47720.98,
+      "service": 51754.09,
+      "net": 1455608.8,
+      "orders": 3347,
+      "customers": 1711,
+      "lines": 83342,
+      "aov": 434.9
+    },
+    {
+      "month": "2011-12",
+      "sales": 614487.63,
+      "returns": -205089.27,
+      "service": 23320.7,
+      "net": 432719.06,
+      "orders": 995,
+      "customers": 686,
+      "lines": 25247,
+      "aov": 434.89
+    }
+  ],
+  "segments": [
+    {
+      "segment": "champions",
+      "customers": 1329,
+      "revenue": 11702799.51
+    },
+    {
+      "segment": "loyal",
+      "customers": 640,
+      "revenue": 1876154.82
+    },
+    {
+      "segment": "at risk",
+      "customers": 350,
+      "revenue": 1152481.83
+    },
+    {
+      "segment": "needs attention",
+      "customers": 1018,
+      "revenue": 759630.07
+    },
+    {
+      "segment": "potential loyalist",
+      "customers": 720,
+      "revenue": 754203.98
+    },
+    {
+      "segment": "hibernating",
+      "customers": 1499,
+      "revenue": 462234.64
+    },
+    {
+      "segment": "cannot lose",
+      "customers": 127,
+      "revenue": 329381.9
+    },
+    {
+      "segment": "new",
+      "customers": 169,
+      "revenue": 32101.17
+    }
+  ],
+  "concentration": [
+    {
+      "dimension": "products",
+      "top_share": 0.01,
+      "revenue_share": 0.2135,
+      "rows": 48
+    },
+    {
+      "dimension": "products",
+      "top_share": 0.05,
+      "revenue_share": 0.4778,
+      "rows": 238
+    },
+    {
+      "dimension": "products",
+      "top_share": 0.1,
+      "revenue_share": 0.6322,
+      "rows": 475
+    },
+    {
+      "dimension": "products",
+      "top_share": 0.2,
+      "revenue_share": 0.7889,
+      "rows": 949
+    },
+    {
+      "dimension": "customers",
+      "top_share": 0.01,
+      "revenue_share": 0.3208,
+      "rows": 59
+    },
+    {
+      "dimension": "customers",
+      "top_share": 0.05,
+      "revenue_share": 0.5198,
+      "rows": 293
+    },
+    {
+      "dimension": "customers",
+      "top_share": 0.1,
+      "revenue_share": 0.6389,
+      "rows": 586
+    },
+    {
+      "dimension": "customers",
+      "top_share": 0.2,
+      "revenue_share": 0.7717,
+      "rows": 1171
+    }
+  ]
+}

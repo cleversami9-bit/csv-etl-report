@@ -1,4 +1,8 @@
 __pycache__/
 *.pyc
-*.db
-.venv/
+orders.db
+orders.db-wal
+orders.db-shm
+sample.db
+data/raw/
+.pytest_cache/
