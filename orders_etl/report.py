@@ -168,9 +168,11 @@ p { margin:10px 0; max-width:72ch; }
 .lede { font-size:18px; color:#374151; max-width:70ch; }
 .meta { color:var(--muted); font-size:14px; margin-top:18px; }
 .meta a { color:var(--accent); }
-.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:1px; background:var(--line);
+.stats { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:1px; background:var(--line);
   border:1px solid var(--line); margin:32px 0 8px; }
 .stat { background:var(--bg); padding:16px 12px; min-width:0; }
+@media (max-width:820px){ .stats{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:460px){ .stats{ grid-template-columns:1fr; } }
 .stat b { display:block; font-size:clamp(15px,1.55vw,19px); letter-spacing:-0.02em; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .stat span { display:block; font-size:12px; text-transform:uppercase; letter-spacing:0.07em; color:var(--muted); margin-top:4px; }
 table { border-collapse:collapse; width:100%; font-size:14px; margin:12px 0 8px; }
